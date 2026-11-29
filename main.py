@@ -4,9 +4,14 @@ Main file for video-to-MP3 converter
 Author: Ace Carpenter
 
 """
+#Import modules
+import MP3_Downloader
+import CSV_Reader
+import Video_Finder
+
+#Import packages 
 import tkinter as tk
 from tkinter import filedialog
-
 
 """
 Prompts the user for both a CSV and MP3 file path and calls coresponding modules
@@ -15,6 +20,9 @@ Prompts the user for both a CSV and MP3 file path and calls coresponding modules
 
 >If user has CSV, will call modules CSV_Reader.py, Video_Finder.py, and MP3_Downloader.py
 """
+
+#For testing, the Playlist URL to use is: https://music.youtube.com/playlist?list=PLX26q88pIDiw
+
 
 def main():
     
@@ -28,9 +36,11 @@ def main():
 
     if user_choice == "1":
         URL_input = input("Paste URL here: ")
-        #Setting up path the converted MP3('s) will go
+        #Setting up path the converted MP3('s) will be downloaded
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
+        #Call video downloading function from MP3_Downloader.py
+        download_audio(URL_input)
         
     else:
         #Setting up path where CSV is stored

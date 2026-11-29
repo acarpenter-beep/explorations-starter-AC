@@ -11,6 +11,7 @@ import yt_dlp
 
 
 def download_audio():
+    test_url = "https://music.youtube.com/playlist?list=PLX26q88pIDiw"
     print(Bla)
 
 
