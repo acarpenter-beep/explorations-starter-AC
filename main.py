@@ -40,8 +40,8 @@ def main():
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
         #Call video downloading function from MP3_Downloader.py
-        download_audio(URL_input)
-        
+        #download_audio(URL_input, MP3_file_path)
+        print(MP3_file_path)
     else:
         #Setting up path where CSV is stored
         print("Select CSV File")
