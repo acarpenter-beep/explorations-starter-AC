@@ -1,4 +1,12 @@
+"""
+MP3_Downloader file for video-to-MP3 converter
+------------------------------------
+Author: Ace Carpenter
 
+"""
+#Import function used to download Youtube music playlists
+#(First needed to installed yt_dlp to Thonny by finding it in tools)
+import yt_dlp
 
 """
 Downloads the audio from a Youtube playlist/video, converts it to MP3 file format,
@@ -6,14 +14,13 @@ and embeds the video metadata (song title, album name, artist name, and cover ar
 
 """
 
-#First needed to installed yt_dlp to Thonny by finding it in tools
-import yt_dlp
 
-#Arguments I will eventually add in the function URL, MP3_file_path
+#Arguments I will eventually add in the function from main (URL, MP3_file_path)
 def download_audio():
-    
+    #Test URL and MP3 file path location to mimic user input
     test_url = ['https://music.youtube.com/playlist?list=PLX26q88pIDiw']
     test_file_path = "C:/Users/acecc/OneDrive/Documents/CSC110/MP3_Storage"
+    
     #Configure desired yt_dlp settings as a list containing a dictionary using help page https://man.archlinux.org/man/yt-dlp.1
     ydl_opts = {'format' : 'mp3/bestaudio/best',
                 'outtmpl' : test_file_path + '/%(title)s.%(ext)s',
