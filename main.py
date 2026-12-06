@@ -5,8 +5,8 @@ Author: Ace Carpenter
 
 """
 #Import modules
-import MP3_Downloader
-import CSV_Reader
+from MP3_Downloader import download_audio
+from CSV_Reader import csv_reader
 import Video_Finder
 
 #Import packages used for file path selection
@@ -40,12 +40,14 @@ def main():
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
         #Call video downloading function from MP3_Downloader.py
-        #download_audio(URL_input, MP3_file_path)
+        download_audio(URL_input, MP3_file_path)
+        print("Done!")
 
     else:
         #Prompts user for path where CSV is stored
         print("Select CSV File")
         CSV_file_path = filedialog.askopenfilename(title = "Select CSV File", filetypes=[("CSV Files," "*.csv")])
+
 
 if __name__ == "__main__":
     main()

@@ -15,15 +15,14 @@ and embeds the video metadata (song title, album name, artist name, and cover ar
 """
 
 
-#Arguments I will eventually add in the function from main (URL, MP3_file_path)
-def download_audio():
+def download_audio(URL, MP3_file_path):
     #Test URL and MP3 file path location to mimic user input
-    test_url = ['https://music.youtube.com/playlist?list=PLX26q88pIDiw']
-    test_file_path = "C:/Users/acecc/OneDrive/Documents/CSC110/MP3_Storage"
+    #test_url = ['https://music.youtube.com/playlist?list=PLX26q88pIDiw']
+    #test_file_path = "C:/Users/acecc/OneDrive/Documents/CSC110/MP3_Storage"
     
     #Configure desired yt_dlp settings as a list containing a dictionary using help page https://man.archlinux.org/man/yt-dlp.1
     ydl_opts = {'format' : 'mp3/bestaudio/best',
-                'outtmpl' : test_file_path + '/%(title)s.%(ext)s',
+                'outtmpl' : MP3_file_path + '/%(title)s.%(ext)s',
                 #Tells ydl_opts where my ffmeg package is installed
                     #(I had to download the FFmpeg program using windows version of https://www.gyan.dev/ffmpeg/builds/)
                 'ffmpeg_location' : r"C:\Users\acecc\OneDrive\Documents\CSC110\ffmpeg-2026-11-26-git-17de9f8597-essentials_build\bin",
@@ -35,11 +34,4 @@ def download_audio():
     }
     #Call to download audio from videos
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        error_code = ydl.download(test_url)
-
-
-download_audio()
-
-
-# if __name__ == "__main__":
-#     main()
+        error_code = ydl.download(URL)
