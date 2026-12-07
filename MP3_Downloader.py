@@ -35,3 +35,26 @@ def download_audio(URL, MP3_file_path):
     #Call to download audio from videos
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         error_code = ydl.download(URL)
+
+def download_audio_from_CSV_origin(song_ids, test_file_path):
+    #Configure desired yt_dlp settings as a list containing a dictionary using help page https://man.archlinux.org/man/yt-dlp.1
+    ydl_opts = {'format' : 'mp3/bestaudio/best',
+                'outtmpl' : test_file_path + '/%(title)s.%(ext)s',
+                #Tells ydl_opts where my ffmeg package is installed
+                    #(I had to download the FFmpeg program using windows version of https://www.gyan.dev/ffmpeg/builds/)
+                'ffmpeg_location' : r"C:\Users\acecc\OneDrive\Documents\CSC110\ffmpeg-2026-11-26-git-17de9f8597-essentials_build\bin",
+                
+    'postprocessors': [{
+        'key' : 'FFmpegExtractAudio',
+        'preferredcodec': 'mp3'
+        }]
+    }
+    
+    
+    #Call to download audio from videos
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        for song_id in song_ids:
+            #Convert video Ids into individual URLS
+            song_url = ["https://www.youtube.com/watch?v=" + song_id]
+
+            error_code = ydl.download(song_url)

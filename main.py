@@ -6,8 +6,9 @@ Author: Ace Carpenter
 """
 #Import modules
 from MP3_Downloader import download_audio
+from MP3_Downloader import download_audio_from_CSV_origin
 from CSV_Reader import csv_reader
-import Video_Finder
+from Video_Finder import find_song
 
 #Import packages used for file path selection
 import tkinter as tk
@@ -47,6 +48,17 @@ def main():
         #Prompts user for path where CSV is stored
         print("Select CSV File")
         CSV_file_path = filedialog.askopenfilename(title = "Select CSV File", filetypes=[("CSV Files," "*.csv")])
+        #Setting up path the converted MP3('s) will be stored
+        print("Select where you want you MP3 Files to be stored")
+        MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
+        #Convert CVS into readable list of dictionaries (rows)
+        df = csv_reader(CSV_file_path)
+        
+        song_ids = find_song(df)
+                
+        download_audio_from_CSV_origin(song_ids, MP3_file_path)
+        
+        print("Done!")
 
 
 if __name__ == "__main__":
