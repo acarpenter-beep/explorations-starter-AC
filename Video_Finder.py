@@ -9,9 +9,6 @@ Author: Ace Carpenter
 #(First needed to installed ytmusicapi to Thonny by finding it in tools)
 from ytmusicapi import YTMusic, OAuthCredentials
 
-#Import credentials
-from config import client_ID, client_secret
-
 #Import the read CSV (df is the csv-to-dataframe returned by read_CSV function)
 from CSV_Reader import csv_reader
 

@@ -52,10 +52,10 @@ def main():
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
         #Convert CVS into readable list of dictionaries (rows)
-        df = csv_reader(CSV_file_path)
-        
-        song_ids = find_song(df)
-                
+        CSV_df = csv_reader(CSV_file_path)
+        #Search Youtube music by looping through CSV list
+        song_ids = find_song(CSV_df)
+        #Use found song_ids to configure a URL and download audio
         download_audio_from_CSV_origin(song_ids, MP3_file_path)
         
         print("Done!")
