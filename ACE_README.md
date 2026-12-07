@@ -21,6 +21,7 @@ Similar to how Spotify will export playlist CSV, the accepted format the program
 1) Run program by clicking green arrow button at top of the page in Thonny
 2) Select 2 for CSV input
 3) A file selection tab will pop up, sometimes outside of Thonny. Minimize Thonny and select your CSV file destination. If the file doesn't appear even though you are in the correct destination, type the name of the file in the search and select the name of your correct file.
-   This should allow you to 
-5) f
-6) 
+   This should allow you to click open. This process is depicted below.
+   ![CSV instructions](CSV_instructions.png)
+5) A file path selection tab will pop up, sometimes outside of Thonny. Minimize Thonny and select a folder for the MP3 files to be stored.
+6) Done! Enjoy your royalty free, public domain music (: 
