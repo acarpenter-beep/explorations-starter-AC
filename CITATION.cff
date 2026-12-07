@@ -1,0 +1,12 @@
+#pandas citation
+
+@software{The_pandas_development_team_pandas-dev_pandas_Pandas,
+author = {{The pandas development team}},
+doi = {10.5281/zenodo.3509134},
+license = {BSD-3-Clause},
+title = {{pandas-dev/pandas: Pandas}},
+url = {https://github.com/pandas-dev/pandas}
+}
+
+#YTMUSICAPI citation
+@misc{sigma67, title={Sigma67/YTMUSICAPI: Unofficial API for YouTube Music}, url={https://github.com/sigma67/ytmusicapi}, journal={GitHub}, author={sigma67}}
