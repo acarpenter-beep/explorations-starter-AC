@@ -16,8 +16,6 @@ from CSV_Reader import csv_reader
 Video_Finder uses the readable list of dictionaries created by CSV_Reader to search for each song on YouTube Music and stores the video's accociated song_id
 
 """
-test_csv_file_path = r"C:\Users\acecc\OneDrive\Documents\CSC110\Final_Project\explorations-starter-AC\CSV Folder\CSC110_Playlist.csv"
-df = csv_reader(test_csv_file_path)
 
 song_ids =[]
 

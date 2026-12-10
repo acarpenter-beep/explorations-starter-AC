@@ -5,8 +5,8 @@ Author: Ace Carpenter
 
 """
 #Import modules
-from MP3_Downloader import download_audio
-from MP3_Downloader import download_audio_from_CSV_origin
+from MP3_Downloader import download_audio_URL
+from MP3_Downloader import download_audio_CSV
 from CSV_Reader import csv_reader
 from Video_Finder import find_song
 
@@ -41,13 +41,13 @@ def main():
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
         #Call video downloading function from MP3_Downloader.py
-        download_audio(URL_input, MP3_file_path)
+        download_audio_URL(URL_input, MP3_file_path)
         print("Done!")
 
     else:
         #Prompts user for path where CSV is stored
         print("Select CSV File")
-        CSV_file_path = filedialog.askopenfilename(title = "Select CSV File", filetypes=[("CSV Files," "*.csv")])
+        CSV_file_path = filedialog.askopenfilename(title = "Select CSV File", filetypes=[("CSV Files", "*.csv")])
         #Setting up path the converted MP3('s) will be stored
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
@@ -56,7 +56,7 @@ def main():
         #Search Youtube music by looping through CSV list
         song_ids = find_song(CSV_df)
         #Use found song_ids to configure a URL and download audio
-        download_audio_from_CSV_origin(song_ids, MP3_file_path)
+        download_audio_CSV(song_ids, MP3_file_path)
         
         print("Done!")
 

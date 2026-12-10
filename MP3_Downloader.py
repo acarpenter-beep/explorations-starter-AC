@@ -8,6 +8,7 @@ Author: Ace Carpenter
 #(First needed to installed yt_dlp to Thonny by finding it in tools)
 import yt_dlp
 
+# from CSV_Reader import csv_reader
 """
 Downloads the audio from a Youtube playlist/video, converts it to MP3 file format,
 and embeds the video metadata (song title, album name, artist name, and cover art)
@@ -15,7 +16,7 @@ and embeds the video metadata (song title, album name, artist name, and cover ar
 """
 
 
-def download_audio(URL, MP3_file_path):
+def download_audio_URL(URL, MP3_file_path):
     #Test URL and MP3 file path location to mimic user input
     #test_url = ['https://music.youtube.com/playlist?list=PLX26q88pIDiw']
     #test_file_path = "C:/Users/acecc/OneDrive/Documents/CSC110/MP3_Storage"
@@ -36,7 +37,7 @@ def download_audio(URL, MP3_file_path):
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         error_code = ydl.download(URL)
 
-def download_audio_from_CSV_origin(song_ids, test_file_path):
+def download_audio_CSV(song_ids, test_file_path):
     #Configure desired yt_dlp settings as a list containing a dictionary using help page https://man.archlinux.org/man/yt-dlp.1
     ydl_opts = {'format' : 'mp3/bestaudio/best',
                 'outtmpl' : test_file_path + '/%(title)s.%(ext)s',
