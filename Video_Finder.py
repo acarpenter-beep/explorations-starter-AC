@@ -19,7 +19,6 @@ Video_Finder uses the readable list of dictionaries created by CSV_Reader to sea
 
 song_ids =[]
 
-
 def find_song(df):
     #Initializes YTMusic()
     yt = YTMusic()

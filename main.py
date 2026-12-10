@@ -56,7 +56,7 @@ def main():
         #Search Youtube music by looping through CSV list
         song_ids = find_song(CSV_df)
         #Use found song_ids to configure a URL and download audio
-        download_audio_CSV(song_ids, MP3_file_path)
+        download_audio_CSV(song_ids, MP3_file_path, CSV_df)
         
         print("Done!")
 
