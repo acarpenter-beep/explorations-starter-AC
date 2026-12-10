@@ -24,7 +24,6 @@ Prompts the user for a URL or CSV as well as a MP3 file path and calls corespond
 
 #For testing, the Playlist URL to use is: https://music.youtube.com/playlist?list=PLX26q88pIDiw
 
-
 def main():
     #Prompts user to make a choice in downloading method (CSV or Youtube music playlist URL)
     user_choice = input(f"Hello! Welcome to the Video-to-MP3 Converter.\n"
@@ -51,15 +50,14 @@ def main():
         #Setting up path the converted MP3('s) will be stored
         print("Select where you want you MP3 Files to be stored")
         MP3_file_path = filedialog.askdirectory(title = "Select where you want you MP3 Files to be stored")
-        #Convert CVS into readable list of dictionaries (rows)
+        #Convert CVS into readable list of dictionaries
         CSV_df = csv_reader(CSV_file_path)
-        #Search Youtube music by looping through CSV list
+        #Search Youtube music by looping through the songs in CSV_df
         song_ids = find_song(CSV_df)
         #Use found song_ids to configure a URL and download audio
         download_audio_CSV(song_ids, MP3_file_path, CSV_df)
-        
         print("Done!")
-
+        
 
 if __name__ == "__main__":
     main()
